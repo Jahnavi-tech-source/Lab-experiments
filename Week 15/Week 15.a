@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char str[100];
+
+    fp = fopen("sample.txt", "w");
+
+    printf("Enter text: ");
+    gets(str);
+
+    fprintf(fp, "%s", str);
+
+    fclose(fp);
+
+    fp = fopen("sample.txt", "r");
+
+    printf("\nFile contents:\n");
+
+    while(fgets(str, 100, fp) != NULL)
+    {
+        printf("%s", str);
+    }
+
+    fclose(fp);
+
+    return 0;
+}
