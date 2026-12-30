@@ -1,0 +1,51 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#define MAX 100
+#define FNAME"students.dat"
+struct student
+{
+int roll;
+char name[30];
+float marks;
+};
+struct student s[MAX];
+int n = 0;
+void readLine(char str[], int size)
+{
+if (fgets(str, size, stdin) == NULL)
+exit(0);
+if (strchr(str, '\n') == NULL)
+{int c;
+while ((c = getchar()) != '\n' && c != EOF)
+;
+}
+str[strcspn(str, "\n")] = '\0';
+}
+int readInt(const char msg[])
+{
+char buf[30];
+int x;
+while (1)
+{
+printf("%s", msg);
+readLine(buf, sizeof(buf));
+if (sscanf(buf, "%d", &x) == 1)
+return x;
+printf("Enter a valid number.\n");
+}
+}
+float readMarks(void)
+{
+char buf[30];
+float x;
+while (1)
+{
+printf("Enter marks (0-100): ");
+readLine(buf, sizeof(buf));
+if (sscanf(buf, "%f", &x) == 1 && x >= 0 && x <= 100)
+return x;
+printf("Invalid marks.\n");
+}
+}
+
